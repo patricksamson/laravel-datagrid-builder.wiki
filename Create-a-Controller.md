@@ -23,7 +23,7 @@ class DatagridController extends Controller
 
     public function getIndex(DatagridBuilder $builder)
     {
-        $datagrid = $builder->create('App\Datagrids\SampleDatagrid', [
+        $datagrid = $builder->create('App\Datagrids\UsersDatagrid', [
             'method'     => 'GET',
             'url'        => '/datagrid/api-response',
         ]);
