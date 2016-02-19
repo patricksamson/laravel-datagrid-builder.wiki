@@ -14,18 +14,29 @@ class UsersDatagrid extends Datagrid
     public function buildDatagrid()
     {
         $this->add('name', [
-                 'label'      => 'Full Name',
+                 // This will be the title of this column.
+                 'label' => 'Full Name',
              ])
              ->add('email')
-             ->add('phone')
+             ->add('phone', [
+                'attr' => [
+                    // We can add a prefix or suffix like this.
+                    'data-formatter' => 'phone: %s',
+                ],
+            ])
              ->add('created_at', [
-                 'label'     => 'Created At',
-                 'converter' => 'datetime',
+                 'label' => 'Created At',
+                 'attr' => [
+                    // Use the included formatters or create your own (in Javascript).
+                    'data-formatter' => 'DatagridBuilder.datetimeFormatter',
+                ],
              ])
              ->add('commands', [
-                 'formatter'  => 'commands',
-                 'sortable'   => false,
-                 'searchable' => false,
+                 'attr' => [
+                    // Columns do not have to be bound to any data or field from the model.
+                    // This will add View/Edit/Delete buttons, using the User ID of each row.
+                    'data-formatter' => 'DatagridBuilder.commands',
+                ],
              ]);
     }
 }
