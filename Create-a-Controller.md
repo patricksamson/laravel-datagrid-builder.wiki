@@ -9,8 +9,6 @@ Route::controller('/datagrid', 'DatagridController');
 
 ## Create a Controller
 
-Add this in your `routes.php` file
-
 ```php
 <?php
 namespace App\Http\Controllers;
@@ -23,10 +21,8 @@ class DatagridController extends Controller
 
     public function getIndex(DatagridBuilder $builder)
     {
-        $datagrid = $builder->create('App\Datagrids\UsersDatagrid', [
-            'method'     => 'GET',
-            'url'        => '/datagrid/api-response',
-        ]);
+        $datagrid = $builder->create('App\Datagrids\UsersDatagrid')
+            ->setUrl('/datagrid/api-response');
 
         return view('demo-datagrid', compact('datagrid'));
     }
