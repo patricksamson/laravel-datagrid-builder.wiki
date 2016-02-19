@@ -29,7 +29,8 @@ class DatagridController extends Controller
 
     public function getApiResponse()
     {
-        // Return some JSON here
+        // Return some JSON here.
+        // We will add it later in this tutorial.
     }
 
 }
